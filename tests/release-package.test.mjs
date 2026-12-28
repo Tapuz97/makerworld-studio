@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, realpath, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MakerWorldTools } from '../src/tools.mjs';
@@ -12,7 +12,7 @@ const writeJson = (file, value) => writeFile(file, JSON.stringify(value, null, 2
 // Isolated synthetic contract demo. Its tiny image, STL text and ZIP-header
 // placeholder are not printable release assets and never reach MakerWorld.
 async function demo(t, execute) {
-  const root = await mkdtemp(join(tmpdir(), 'makerworld-release-demo-'));
+  const root = await realpath(await mkdtemp(join(tmpdir(), 'makerworld-release-demo-')));
   t.after(() => rm(root, { recursive: true, force: true }));
   const pkg = join(root, 'Demo_Upload');
   const text = join(pkg, 'text');
