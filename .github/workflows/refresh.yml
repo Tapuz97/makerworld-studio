@@ -1,0 +1,58 @@
+name: Refresh MakerWorld dependencies
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '32 5 * * *'
+permissions:
+  contents: write
+concurrency: makerworld-refresh
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          package-manager-cache: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check compatible upstream releases and update exact pins
+        run: python -B scripts/refresh_deps.py
+      - name: Install dependencies
+        run: |
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          python -m pip install -r scripts/requirements-ci.txt
+      - name: Validate local artifacts and publishing preflight
+        run: python -B -m unittest discover -s skills/makerworld-release/scripts/tests
+      - name: Test MCP server and isolated Chrome fixtures
+        run: npm test
+      - name: Check portable schemas and extracted plugin with production dependencies
+        run: |
+          foreach ($name in 'plugin', 'mcp') {
+            $schema = (Invoke-WebRequest "https://agent-plugins.org/schemas/1.0.0/$name.schema.json").Content
+            if (-not (Test-Json -Path "$name.json" -Schema $schema -ErrorAction Stop)) {
+              throw "Invalid portable manifest $name"
+            }
+          }
+          python -B scripts/check_plugin.py --smoke
+      - name: Push only verified dependency changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          git add -- package.json package-lock.json plugin.json .codex-plugin/plugin.json \
+            .claude-plugin/plugin.json .cursor-plugin/plugin.json gemini-extension.json \
+            src/server.mjs src/playwright-extension.mjs scripts/requirements-ci.txt
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified MakerWorld Studio dependencies"
+          gh auth setup-git
+          git push origin HEAD:main
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"

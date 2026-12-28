@@ -2,7 +2,7 @@ import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { readFileSync, statSync } from 'node:fs';
 
-export const PLAYWRIGHT_MCP_VERSION = '0.0.86';
+export const PLAYWRIGHT_MCP_VERSION = '0.0.88';
 const EXECUTION_TOOLS = ['browser_run_code', 'browser_run_code_unsafe'];
 const DEFAULT_OPERATIONS = ['inspect', 'uploadImage', 'uploadProfile', 'fillModel', 'fillPrintProfile', 'saveDraft'];
 

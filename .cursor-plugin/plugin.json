@@ -1,0 +1,17 @@
+{
+  "name": "makerworld",
+  "description": "Prepare MakerWorld photos, covers, listings and OpenSCAD apps. Save drafts or explicitly publish verified releases.",
+  "version": "0.3.2",
+  "author": {
+    "name": "Tapuz97"
+  },
+  "displayName": "MakerWorld Studio",
+  "mcpServers": {
+    "makerworld": {
+      "command": "node",
+      "args": [
+        "${CURSOR_PLUGIN_ROOT}/src/server.mjs"
+      ]
+    }
+  }
+}

@@ -1,12 +1,27 @@
 # MakerWorld Studio
 
-A local Codex plugin for preparing 3D-print listings and managing MakerWorld releases. The plugin ID is `makerworld@makerworld-local`. The five workflows are [studio evidence](skills/makerworld-studio/SKILL.md), [desktop and mobile covers](skills/makerworld-covers/SKILL.md), [listing and community copy](skills/makerworld-listing/SKILL.md), [plate-aware OpenSCAD apps](skills/makerworld-scad/SKILL.md) and [publishing](skills/makerworld-publish_wf/SKILL.md). Local preparation, setup and the legacy upload entry are bundled too.
+A local plugin for preparing 3D-print listings and managing MakerWorld releases. The plugin ID is `makerworld`. The standalone Codex installer registers it as `makerworld@makerworld-local`. The five workflows are [studio evidence](skills/makerworld-studio/SKILL.md), [desktop and mobile covers](skills/makerworld-covers/SKILL.md), [listing and community copy](skills/makerworld-listing/SKILL.md), [plate-aware OpenSCAD apps](skills/makerworld-scad/SKILL.md) and [publishing](skills/makerworld-publish_wf/SKILL.md). Local preparation, setup and the legacy upload entry are bundled too.
 
 ## Install and test
 
-Download the [latest plugin ZIP](https://github.com/Tapuz97/makerworld-studio/releases/latest) and extract it, or clone the repository. Keep the folder in a stable location because the local marketplace points to it.
+Clone the repository or extract the [main branch ZIP](https://github.com/Tapuz97/makerworld-studio/archive/refs/heads/main.zip) for the current source. [Tagged releases](https://github.com/Tapuz97/makerworld-studio/releases) may be older. Keep the folder in a stable location because the local marketplace points to it.
 
-The Windows installer needs Node.js 20+, npm, Python 3 with Pillow, Chrome and the Codex CLI. From the plugin root run:
+### From a clean Git checkout or marketplace
+
+Use Node.js 22+ with npm, Python 3 with Pillow, and Chrome. Versions of image-size from 2.2.0 require Node 22. Install the locked dependencies in the **actual plugin directory** containing package.json and src/server.mjs. A bare Git checkout does not contain node_modules.
+
+```sh
+npm ci --omit=dev --ignore-scripts --engine-strict
+python -m pip install -r scripts/requirements-ci.txt
+```
+
+Choose one client integration. Codex and compatible desktop hosts can load the portable package with local execution. Claude Code and Copilot CLI accept `--plugin-dir` followed by the checkout path. For Cursor, load the local plugin directory. For Gemini CLI, use `gemini extensions link .` from this checkout. Each client starts the same local Node server. Keep credentials and private assets elsewhere.
+
+If a marketplace copies the source without dependencies, repeat the npm step in that installed copy and restart the client. Repeat after a cache replacement. For a managed read-only cache, use a writable local checkout and the corresponding integration. The native Playwright extension still needs pairing and a signed-in Chrome session for remote operations.
+
+### Standalone Codex installer on Windows
+
+The Windows installer needs Node.js 22+, npm, Python 3 with Pillow, Chrome and the Codex CLI. From the plugin root run:
 
 ```powershell
 python -m pip install Pillow
@@ -36,3 +51,10 @@ The [local preparation skill](skills/makerworld-release/SKILL.md) explains `buil
 The native connector targets the supported English MakerWorld draft editor. Check the live form first. A changed interface, existing published listing, new creator-center flow or unrecognized field can require the host’s browser workflow. Verify the public model separately from a submission under review. The test suite uses synthetic data and intercepted browser pages. It never publishes a listing.
 
 Keep credentials, local context snapshots, project photos, release packages and receipts outside the repository. Chrome pairing uses the official Playwright MCP extension. The server stores upload checkpoints locally under `.codex/makerworld` in the user's home directory.
+
+
+## Maintenance
+
+**Refresh MakerWorld dependencies** runs at 05:32 UTC daily or on manual dispatch from main. The updater checks exact direct npm releases against expected repositories, licenses and registry integrity. It follows compatible stable release lines, including patches in the Playwright MCP 0.0 series, and matches the browser fixture package to the exact Playwright build required by that server. It checks Pillow within its current major version. Review other release lines manually.
+
+A runtime change increments the plugin patch version across every manifest and the MCP server. Updates reach main only after the Windows tests, portable schema checks and a separate production-only install of an extracted package pass. No release tag or user installation is created. To verify locally run `python -B scripts/check_plugin.py --smoke` in the Git checkout after the regular tests. This test uses a temporary directory and synthetic inputs.

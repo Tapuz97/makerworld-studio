@@ -26,9 +26,18 @@ jobs:
           python-version: "3.13"
       - name: Install dependencies
         run: |
-          npm ci --no-audit --no-fund
-          python -m pip install Pillow==13.0.0
+          npm ci --ignore-scripts --engine-strict --no-audit --no-fund
+          python -m pip install -r scripts/requirements-ci.txt
       - name: Validate local artifacts and publishing preflight
         run: python -B -m unittest discover -s skills/makerworld-release/scripts/tests
       - name: Test MCP server and isolated Chrome fixtures
         run: npm test
+      - name: Check portable schemas and extracted plugin with production dependencies
+        run: |
+          foreach ($name in 'plugin', 'mcp') {
+            $schema = (Invoke-WebRequest "https://agent-plugins.org/schemas/1.0.0/$name.schema.json").Content
+            if (-not (Test-Json -Path "$name.json" -Schema $schema -ErrorAction Stop)) {
+              throw "Invalid portable manifest $name"
+            }
+          }
+          python -B scripts/check_plugin.py --smoke

@@ -5,7 +5,7 @@ import { PlaywrightExtensionAdapter } from './playwright-extension.mjs';
 import { makeBrowserAction, BROWSER_OPERATIONS } from './browser-actions.mjs';
 
 const tools = new MakerWorldTools({ adapterFactory: workspaceRoot => new PlaywrightExtensionAdapter({ makeBrowserAction, allowedOperations: [...BROWSER_OPERATIONS], workspaceRoot }) });
-const server = new McpServer({ name: 'makerworld', version: '0.3.1' }, {
+const server = new McpServer({ name: 'makerworld', version: '0.3.2' }, {
   instructions: 'Use makerworld-publish_wf to coordinate preparation, validation and release. Select the active project with connectionStatus({workspaceRoot}) before file operations. Use inspectRelease and uploadRelease for drafts. Use publishRelease only for an explicit production request for this model. Recover missing preparation through bundled skills for authorized work. Reconcile changed inputs and uncertain writes before retrying. Chrome pairing is separate from login verification. Use structured tools, never caller-supplied browser code.'
 });
 const descriptions = {

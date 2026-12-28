@@ -1,6 +1,6 @@
 {
   "name": "makerworld",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Prepare MakerWorld photos, covers, listings and OpenSCAD apps. Save drafts or explicitly publish verified releases.",
   "author": {
     "name": "Tapuz97"
