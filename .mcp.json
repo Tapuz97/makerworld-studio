@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "makerworld": {
+      "cwd": "./",
+      "command": "node",
+      "args": [
+        "./src/server.mjs"
+      ]
+    }
+  }
+}

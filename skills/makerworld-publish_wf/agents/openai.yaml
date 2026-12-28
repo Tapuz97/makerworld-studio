@@ -1,0 +1,4 @@
+interface:
+  display_name: "MakerWorld Publish Workflow"
+  short_description: "Check selected files, prepare missing artifacts and publish"
+  default_prompt: "Prepare this project and save a verified MakerWorld draft."

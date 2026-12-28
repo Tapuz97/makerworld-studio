@@ -1,0 +1,3 @@
+interface:
+  display_name: "MakerWorld Release"
+  short_description: "Prepare MakerWorld files, artwork and upload handoff"

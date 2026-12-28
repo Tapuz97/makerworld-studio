@@ -1,0 +1,3 @@
+interface:
+  display_name: "Upload MakerWorld Release"
+  short_description: "Save a draft or explicitly publish a verified release"

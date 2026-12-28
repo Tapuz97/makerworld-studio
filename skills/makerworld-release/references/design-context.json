@@ -1,0 +1,40 @@
+{
+  "id": "makerworld-studio-default",
+  "version": 1,
+  "status": "Starter preferences. Adapt to the owner and project. Verify current platform requirements.",
+  "account": {
+    "handle": null
+  },
+  "copy": {
+    "language": "English unless the current request specifies otherwise",
+    "parametric": "Use a general product name and signal customization. Lead with Customize, inputs, units and generated parts. Describe the photographed use as an example and distinguish fixed sizes from generated sizes.",
+    "voice": "Practical workshop perspective; clear everyday language; concrete function and verified details",
+    "model_description": "Purpose, supported parts and capacity, printed quantities, real print settings, assembly and demonstrated limitations; detail proportional to complexity",
+    "community_post": "Short first-person introduction, concrete benefit, selective relevant emojis and a suitable invitation to share a Make or color combination",
+    "claims": "Carry measured, slicer-estimated and user-confirmed findings separately; do not invent strength, reliability or completed tests"
+  },
+  "artwork": {
+    "preferred_source": "Actual photographs of the finished print",
+    "treatment": "Studio-style photo edits with improved lighting, clean neutral background and framing while preserving geometry, layer texture, assembly and actual colors",
+    "composition": "Clean professional hero artwork that conveys the product benefit at a glance. Use a restrained, varied palette, purposeful lighting, depth and negative space. Avoid monotone backdrops and clutter. A fresh composition is fine when it matches the finished print and current cover requirements. Compose 4:3 and 3:4 covers separately and check both thumbnails.",
+    "image_type_overlays": "Forbidden anywhere on an image; keep classification and provenance in filenames, metadata and accompanying text",
+    "evidence": "Use distinct actual photographs for evidence. Where permitted, use faithful text-free studio edits. Preserve originals, source angles, physical lettering and provenance.",
+    "palette": "Use a product-specific palette with contrast and legible typography."
+  },
+  "handoff": {
+    "package_pattern": "<WorkingDirProject>/<ModelName>_Upload/{Images,stl3mf,text}",
+    "canonical_text_files": [
+      "model_titleDescription.txt",
+      "community_post.txt",
+      "print_profile_titleDescription.txt"
+    ],
+    "remote_default": "Save unpublished draft only after upload authorization",
+    "publish": "Only upon an explicit user request; a preparation request does not authorize publication",
+    "rights_preference": "Use the owner's saved program preference when applicable. For an authorized Exclusive upload, record the license and rights selected by the platform.",
+    "profile_preference": "One complete profile with named variant plates when appropriate. Check the actual sliced file and match photos, quantities, settings and assembly.",
+    "customizer": "Optional. Use the selected printer’s usable build area, exclusions and part clearances. Prefer the smallest verified plate count."
+  },
+  "calibration": {
+    "scope": "Use saved preferences across projects. Refresh only on request, missing or damaged context, or a demonstrated mismatch."
+  }
+}

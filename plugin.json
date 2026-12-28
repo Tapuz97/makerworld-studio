@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "makerworld",
+  "version": "0.3.1",
+  "description": "Prepare MakerWorld photos, covers, listings and OpenSCAD apps. Save drafts or explicitly publish verified releases.",
+  "author": {
+    "name": "Tapuz97"
+  },
+  "keywords": [
+    "makerworld",
+    "3d-printing",
+    "submission",
+    "chrome"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "onboardingSkill": "./skills/makerworld-setup/SKILL.md",
+      "interface": {
+        "displayName": "MakerWorld Studio",
+        "shortDescription": "Create and publish models",
+        "longDescription": "Prepare studio photos, mobile and desktop covers, model descriptions, parts lists, community posts and plate-aware OpenSCAD apps. Verify a release, save a draft or publish on explicit request.",
+        "developerName": "Tapuz97",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write",
+          "Execute"
+        ],
+        "defaultPrompt": [
+          "Prepare this model and save a MakerWorld draft.",
+          "Create studio photos and both covers from my print photos.",
+          "Build a plate-aware OpenSCAD app for this model."
+        ]
+      }
+    }
+  }
+}

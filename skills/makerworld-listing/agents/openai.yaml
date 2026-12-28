@@ -1,0 +1,4 @@
+interface:
+  display_name: "MakerWorld Listing"
+  short_description: "Write MakerWorld listings and community posts"
+  default_prompt: "Use $makerworld-listing to prepare the listing copy and fields for this print."

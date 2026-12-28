@@ -1,0 +1,4 @@
+interface:
+  display_name: "MakerWorld SCAD Apps"
+  short_description: "Build and test parametric apps with automatic plate fitment"
+  default_prompt: "Build a MakerWorld OpenSCAD customizer from this model. Fit all parts on the fewest printable plates and verify the generated layouts."
