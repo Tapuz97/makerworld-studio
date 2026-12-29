@@ -70,7 +70,7 @@ def check():
 def smoke():
     # Explicit paths keep runtime state and local fixtures out of the package.
     selected = [*MANIFESTS,'mcp.json','.mcp.json','package-lock.json','README.md']
-    tracked = subprocess.check_output(['git','ls-files','-z','src','agents','skills','scripts']).decode()
+    tracked = subprocess.check_output(['git','ls-files','-z','src','agents','skills','scripts','assets']).decode()
     selected += [f for f in tracked.split('\0') if f]
     with tempfile.TemporaryDirectory() as temp:
         archive = Path(temp)/'plugin.zip'
@@ -82,6 +82,8 @@ def smoke():
         with ZipFile(archive) as z:
             require(z.testzip() is None,'Damaged package')
             z.extractall(unpacked)
+        for key in ('logo','composerIcon'):
+            require((unpacked/read('.codex-plugin/plugin.json')['interface'][key]).is_file(), key)
         subprocess.run([shutil.which('npm'),'ci','--omit=dev','--ignore-scripts','--engine-strict',
                         '--no-fund','--no-audit'],cwd=unpacked,check=True)
         # Inject the smoke test separately. It calls connectionStatus with connect=false.

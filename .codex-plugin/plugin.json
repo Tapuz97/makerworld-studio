@@ -1,6 +1,6 @@
 {
   "name": "makerworld",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Prepare MakerWorld photos, covers, listings and OpenSCAD apps. Save drafts or explicitly publish verified releases.",
   "author": {
     "name": "Tapuz97"
@@ -20,6 +20,8 @@
       "Write",
       "Execute"
     ],
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
     "defaultPrompt": [
       "Prepare this model and save a MakerWorld draft.",
       "Create studio photos and both covers from my print photos.",

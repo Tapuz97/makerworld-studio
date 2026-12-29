@@ -1,6 +1,6 @@
 {
   "name": "makerworld-local",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "private": true,
   "type": "module",
   "description": "Prepare MakerWorld photos, covers, listings and OpenSCAD apps. Save drafts or explicitly publish verified releases.",
